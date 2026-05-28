@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment - SpEEdO</title>
+    <link rel="stylesheet" href="payment.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+      integrity="sha512-1ycn6IcaQQ40/J6MdZ0IY1V4B3p3p1Z8a2ZxPqVZc+Yd2eQfKZy1lZp6h9K3m2eVnY+Ywq9YJv1wYh3yC+X2Mg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="mobile-container">
+      <header class="glass-header">
+        <button class="back-btn" aria-label="Back"><i class="fas fa-arrow-left"></i></button>
+        <div class="secure-badge pulse-effect">
+          <i class="fas fa-lock"></i>
+        </div>
+      </header>
+
+      <section class="order-summary glass-card">
+        <div class="amount-details">
+          <div class="amount-circle">
+            <span class="currency">INR</span>
+            <h2 class="amount">₹126.99</h2>
+          </div>
+          <div class="payment-timer">
+            <i class="far fa-clock"></i>
+            <span>10:00</span>
+          </div>
+        </div>
+        <div class="delivery-info">
+          <i class="fas fa-shield-alt"></i>
+          <span>Secure payment powered by SpEEdO</span>
+        </div>
+      </section>
+
+      <section class="payment-methods-section">
+        <h3>Payment Methods</h3>
+        <button class="payment-method-card">
+          <div><i class="method-icon fas fa-university"></i><span>UPI</span></div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <button id="cardPaymentBtn" class="payment-method-card">
+          <div><i class="method-icon far fa-credit-card"></i><h4>Credit/Debit Card</h4></div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="payment-method-card">
+          <div><i class="method-icon fas fa-wallet"></i><h4>SpEEdO Wallet</h4></div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="payment-method-card">
+          <div><i class="method-icon fas fa-network-wired"></i><h4>Net Banking</h4></div>
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </section>
+
+      <section class="speedo-wallet-section" style="display:none;">
+        <div class="wallet-container">
+          <div class="wallet-header">
+            <div class="wallet-title">
+              <i class="fas fa-wallet"></i>
+              <h4>SpEEdO Wallet</h4>
+            </div>
+            <button class="add-money-btn"><i class="fas fa-plus"></i> Add Money</button>
+          </div>
+          <div class="wallet-balance">
+            <div class="balance-info">
+              <span class="balance-label">Available Balance</span>
+              <span class="balance-amount">₹0.00</span>
+            </div>
+          </div>
+          <div class="wallet-actions">
+            <button class="use-wallet-btn">Pay with Wallet</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card-details-section" style="display:none;">
+        <div class="card-form-container">
+          <form id="cardForm" novalidate>
+            <div class="form-group">
+              <label for="cardNumber">Card Number</label>
+              <div class="input-group">
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19" />
+                <i class="card-type-icon fas fa-credit-card"></i>
+              </div>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="expiryDate">Expiry Date (MM/YY)</label>
+                <div class="input-group">
+                  <input type="text" id="expiryDate" placeholder="MM/YY" maxlength="5" />
+                </div>
+                <div class="error-message"></div>
+              </div>
+
+              <div class="form-group">
+                <label for="cvv">CVV</label>
+                <div class="input-group">
+                  <input type="password" id="cvv" placeholder="123" maxlength="4" />
+                  <span class="cvv-info"><i class="fas fa-info-circle"></i></span>
+                </div>
+                <div class="error-message"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cardName">Name on Card</label>
+              <div class="input-group">
+                <input type="text" id="cardName" placeholder="John Doe" />
+              </div>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="cardNickname">Save as (optional)</label>
+              <div class="input-group">
+                <input type="text" id="cardNickname" placeholder="My Visa" />
+              </div>
+              <div class="error-message"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="save-card-btn"><i class="far fa-save"></i> Save Card</button>
+              <button type="button" class="pay-now-card-btn"><i class="fas fa-lock"></i> Pay Now</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <div class="bottom-action">
+        <button class="pay-now-btn" disabled>
+          <span class="btn-text">Pay Securely</span>
+          <span class="btn-amount">₹126.99</span>
+        </button>
+      </div>
+    </div>
+
+    <script src="payment.js"></script>
+  </body>
+  </html>
+ 

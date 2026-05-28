@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - SPEEDO</title>
+    <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="login-container">
+        <!-- Admin Login Form -->
+        <div class="login-box">
+            <!-- Header -->
+            <div class="login-header">
+                <div class="admin-badge">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h1>Admin Portal</h1>
+                <p>Secure administrator access</p>
+            </div>
+
+            <!-- Form -->
+            <form id="adminLoginForm" class="login-form">
+                <!-- Email/Username Field -->
+                <div class="form-group">
+                    <label for="email">Email or Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user-shield"></i>
+                        <input 
+                            type="text" 
+                            id="email" 
+                            name="email"
+                            placeholder="Enter admin email or username"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword" title="Show/Hide password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- Two-Factor Authentication Warning -->
+                <div class="security-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <span>Admin access is monitored for security. Unauthorized access attempts are logged.</span>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-button">
+                    <span>Admin Login</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <!-- Messages -->
+                <div class="message-container">
+                    <div class="success-message" id="successMessage"></div>
+                    <div class="error-message-box" id="errorMessage"></div>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>Not an admin?</span>
+            </div>
+
+            <!-- Back to User Login Link -->
+            <div class="signup-section">
+                <p><a href="index.html" class="user-login-link"><i class="fas fa-arrow-left"></i> Back to User Login</a></p>
+            </div>
+        </div>
+
+        <!-- Security Footer -->
+        <div class="security-footer">
+            <p><i class="fas fa-lock-open"></i> This is a secure admin panel. Only authorized personnel may access.</p>
+        </div>
+    </div>
+
+    <script src="admin_script.js"></script>
+</body>
+</html>

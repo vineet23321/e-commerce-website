@@ -1,0 +1,68 @@
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  background: 
+    linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)),
+    url("hhh");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: #f0f2f5;
+  font-family: Arial, sans-serif;
+}
+
+.box {
+  background: rgba(255, 255, 255, 0.4); /* Semi-transparent white */
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  backdrop-filter: blur(10px); /* Blur effect for the background */
+  border: 1px solid rgba(255, 255, 255, 0.3); /* Slight border to define edges */
+}
+
+.button-container {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.3s;
+  min-width: 150px;
+}
+
+.user-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.admin-btn {
+  background-color: #2196F3;
+  color: white;
+}
+
+button:hover {
+  transform: scale(1.05);
+  opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+  .button-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

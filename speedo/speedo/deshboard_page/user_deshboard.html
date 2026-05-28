@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Website</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="user_deshboard.css">
+    
+</head>
+<body>
+    <!-- Header -->
+     
+    <header class="header">
+        <div class="header-container">
+            <button class="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="logo">MULTIMART</div>
+            <div class="search-container">
+                <input type="text" placeholder="Search products...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+            <button class="cart-btn">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <ul class="nav-list">
+            <li><button class="nav-btn"><i class="fas fa-tags"></i> Sales & Offers</button></li>
+            <li><button class="nav-btn"><i class="fas fa-tshirt"></i> Men Clothes</button></li>
+            <li><button class="nav-btn"><i class="fas fa-female"></i> Women Clothes</button></li>
+            <li><button class="nav-btn"><i class="fas fa-shoe-prints"></i> Men Footwear</button></li>
+            <li><button class="nav-btn"><i class="fas fa-shoe-prints"></i> Women Footwear</button></li>
+            <li><button class="nav-btn"><i class="fas fa-child"></i> Kids Section</button></li>
+            <li><button class="nav-btn"><i class="fas fa-laptop"></i> Electronics</button></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Products Grid (Default View) -->
+        <div class="products-grid">
+            <!-- Products will be dynamically added here -->
+        </div>
+
+        <!-- Profile Content -->
+        <div class="profile-content" style="display: none;">
+            <!-- Profile content will be dynamically added here -->
+        </div>
+
+        <div class="dashboard-content" style="display:none"></div>
+        <div class="order-management-content" style="display:none"></div>
+        <div class="address-content" style="display: none;">
+            <div class="address-header">
+                <button class="back-to-products"><i class="fas fa-arrow-left"></i></button>
+                <h2>Manage Addresses</h2>
+                <button class="add-address-btn">
+                    <i class="fas fa-plus"></i> Add New Address
+                </button>
+            </div>
+            <div class="address-container">
+                <!-- Address cards will be dynamically inserted here -->
+            </div>
+        </div>
+        <div class="wallet-content" style="display:none"></div>
+        <div class="support-content" style="display: none;">
+            <div class="support-header">
+                <button class="back-to-products"><i class="fas fa-arrow-left"></i></button>
+                <h2>Customer Support</h2>
+            </div>
+            
+            <div class="support-tabs">
+                <button class="support-tab active" data-tab="contact">
+                    <i class="fas fa-envelope"></i>Contact Us
+                </button>
+                <button class="support-tab" data-tab="chat">
+                    <i class="fas fa-comments"></i>Live Chat
+                </button>
+                <button class="support-tab" data-tab="faq">
+                    <i class="fas fa-question-circle"></i>FAQs
+                </button>
+            </div>
+
+            <div class="support-content-container">
+                <!-- Contact Form -->
+                <div class="support-section active" id="contact-section">
+                    <div class="contact-form">
+                        <h3>Contact Us</h3>
+                        <form id="supportForm">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="order">Order Related</option>
+                                    <option value="payment">Payment Related</option>
+                                    <option value="delivery">Delivery Related</option>
+                                    <option value="return">Return/Refund</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">Submit</button>
+                        </form>
+                    </div>
+                </div>
+
+                
+                <!-- Live Chat -->
+                <div class="support-section" id="chat-section">
+                    <div class="chat-container">
+                        <h3>Live Chat Support</h3>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message bot">
+                                <p>Hello! How can I help you today?</p>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            <input type="text" id="chatInput" placeholder="Type your message...">
+                            <button id="sendMessage">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQs -->
+                <div class="support-section" id="faq-section">
+                    <div class="faq-container">
+                        <h3>Frequently Asked Questions</h3>
+                        <div class="faq-list">
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>How can I track my order?</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>You can track your order by going to the Order Management section and clicking on the "Track Order" button for your specific order. This will show you the current status and estimated delivery date.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>What is your return policy?</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We accept returns within 7 days of delivery. Items must be unused, in their original packaging, and with all tags attached. To initiate a return, go to Order Management and click on "Return Items" for your delivered order.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>How do I add money to my wallet?</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>You can add money to your wallet by going to the Wallet section and clicking on "Add Money". You can choose to pay via UPI or QR code. The amount will be added to your wallet balance immediately after successful payment.</p>
+                                </div>
+                            </div>
+                            <div class="faq-item">
+                                <div class="faq-question">
+                                    <h4>What payment methods do you accept?</h4>
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                                <div class="faq-answer">
+                                    <p>We accept various payment methods including credit/debit cards, UPI, net banking, and wallet payments. You can also pay using your wallet balance if you have sufficient funds.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Menu Modal -->
+    <div id="menuModal" class="menu-modal">
+        <div class="menu-content">
+            <div class="menu-header">
+                <h2>Menu</h2>
+                <button class="close-menu">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="menu-options">
+                <div class="menu-option">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Order Management</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Address</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-wallet"></i>
+                    <span>Wallet</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-headset"></i>
+                    <span>Customer Support</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-history"></i>
+                    <span>Transaction History</span>
+                </div>
+                <div class="menu-option">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="cart-items">
+                <!-- Cart items will be dynamically added here -->
+            </div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-price">$0.00</span>
+                </div>
+                <button class="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wallet Modal -->
+    <div class="wallet-modal">
+        <div class="wallet-content">
+            <div class="wallet-header">
+                <button class="back-to-products"><i class="fas fa-arrow-left"></i></button>
+                <h2>Wallet</h2>
+            </div>
+            <div class="wallet-stats">
+                <div class="wallet-card">
+                    <i class="fas fa-wallet"></i>
+                    <div class="wallet-balance-bar">
+                        Current Balance: $<span id="currentBalance">0.00</span>
+                      </div>
+                </div>
+                <div class="wallet-actions">
+                    <button class="add-money-btn"><i class="fas fa-plus"></i> Add Money</button>
+                </div>
+            </div>
+            <div class="transaction-history" style="display: none;">
+                <h3>Transaction History</h3>
+                <div class="transactions-list">
+                    <!-- Transactions will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div id="addMoneyModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add Money to Wallet</h2>
+            <form class="add-money-form">
+                <div class="form-group">
+                    <label for="amount">Amount (₹)</label>
+                    <input type="number" id="amount" name="amount" min="1" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Payment Method</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="UPI">UPI</option>
+                        <option value="QR">QR Code</option>
+                    </select>
+                </div>
+                <div class="form-group" id="upiIdGroup">
+                    <label for="upiId">UPI ID</label>
+                    <input type="text" id="upiId" name="upiId" placeholder="Enter your UPI ID">
+                </div>
+                <button type="submit" class="submit-btn">Proceed to Pay</button>
+            </form>
+            <div class="qr-section" style="display: none;">
+                <!-- QR code and payment details will be shown here -->
+            </div>
+                </div>
+            </div>
+            
+    <!-- Add Address Modal -->
+    <div id="addAddressModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Address</h2>
+            <form id="addAddressForm">
+                <div class="form-group">
+                    <label for="addressType">Address Type</label>
+                    <select id="addressType" required>
+                        <option value="Home">Home</option>
+                        <option value="Office">Office</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pincode">Pincode</label>
+                    <input type="text" id="pincode" required>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="isDefault">
+                        Set as default address
+                    </label>
+                </div>
+                <button type="submit" class="submit-btn">Save Address</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="user_deshboard.js"></script>
+
+
+</body>
+</html> 

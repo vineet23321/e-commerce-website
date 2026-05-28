@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo">
+                <h2>Admin Panel</h2>
+            </div>
+            <ul class="nav-links">
+               
+                <li  data-section="orders">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span>Orders</span>
+                </li>
+                 <li class="active" data-section="overview">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Overview</span>
+                </li>
+                <li data-section="products">
+                    <i class="fas fa-box"></i>
+                    <span>Products</span>
+                </li>
+                <li data-section="users">
+                    <i class="fas fa-users"></i>
+                    <span>Users</span>
+                </li>
+                <li data-section="feedback">
+                    <i class="fas fa-star"></i>
+                    <span>Feedback</span>
+                </li>
+                <li data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Overview Section -->
+            <div class="content-section active" id="overview">
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Total Orders</h3>
+                        <p id="totalOrders">0</p>
+                        <canvas id="ordersSpark" height="30"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Revenue</h3>
+                        <p id="totalRevenue">$0.00</p>
+                        <canvas id="revenueSpark" height="30"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Users</h3>
+                        <p id="totalUsers">0</p>
+                        <canvas id="usersSpark" height="30"></canvas>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Growth Rate</h3>
+                        <p id="growthRate">0%</p>
+                        <canvas id="convSpark" height="30"></canvas>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>Revenue & Orders (MA7)</h3>
+                        <canvas id="revenueOrdersChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Payment Method Share</h3>
+                        <canvas id="paymentPie"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Top Products by Revenue</h3>
+                        <canvas id="productBar"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Funnel: Views → ATC → Paid</h3>
+                        <canvas id="funnelChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>New vs Returning Customers</h3>
+                        <canvas id="newReturningChart"></canvas>
+                    </div>
+                </div>
+                <div class="charts-container">
+                    <div class="chart-card">
+                        <h3>High-Value Buyers (RFM)</h3>
+                        <ul id="highValueList"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div class="content-section" id="orders">
+                <div class="section-header">
+                    <h2>Order Management</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search orders...">
+                    </div>
+                </div>
+                <div class="orders-table-container">
+                    <table id="recentOrdersTable">
+                        <thead>
+                            <tr>
+                                <th>Order Info</th>
+                                <th>Items</th>
+                                <th>Total</th>
+                                <th>Details</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Orders will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="content-section" id="products">
+                <div class="section-header">
+                    <h2>Products Management</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="products-table-container">
+                    <table id="productsTable">
+                        <thead>
+                            <tr>
+                                <th>Product Name</th>
+                                <th>Total Orders</th>
+                                <th>Completed Orders</th>
+                                <th>Cancelled Orders</th>
+                                <th>Success Rate</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Products will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div class="content-section" id="users">
+                <div class="section-header">
+                    <h2>Users Management</h2>
+                    <div class="header-controls">
+                        <div class="search-bar">
+                            <input type="text" placeholder="Search users...">
+                        </div>
+                        <button class="clear-all-btn" onclick="clearAllUsers()" title="Delete All Users">
+                            <i class="fas fa-trash-alt"></i> Clear All Users
+                        </button>
+                    </div>
+                </div>
+                <div class="users-table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>User Info</th>
+                                <th>User ID</th>
+                                <th>Join Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Feedback Section -->
+            <div class="content-section" id="feedback">
+                <div class="section-header">
+                    <h2>Customer Feedback</h2>
+                    <div class="search-bar">
+                        <input type="text" placeholder="Search feedback...">
+                    </div>
+                </div>
+                <div class="feedback-table-container">
+                    <table id="feedbackTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Customer</th>
+                                <th>Product/Items</th>
+                                <th>Rating</th>
+                                <th>Comment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Feedback will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div class="content-section" id="settings">
+                <div class="settings-container">
+                    <h2>Settings</h2>
+                    <div class="settings-card">
+                        <div class="settings-header">
+                            <i class="fas fa-user-shield"></i>
+                            <h3>Account Settings</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>You are logged in as an administrator.</p>
+                            <button class="logout-btn" onclick="handleLogout()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                    <div class="settings-card" style="margin-top: 20px;">
+                        <div class="settings-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Overview Data Management</h3>
+                        </div>
+                        <div class="settings-content">
+                            <p>Reset all overview data including orders, feedback, and analytics. This will clear all historical data and start fresh.</p>
+                            <button class="reset-btn" onclick="resetOverviewData()">
+                                <i class="fas fa-redo"></i>
+                                Reset Overview Data
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals will be dynamically added here -->
+    <script src="admin.js"></script>
+</body>
+</html>

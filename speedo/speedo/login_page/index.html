@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login - SPEEDO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    
+    <div class="login-container">
+        <!-- Login Form -->
+        <div class="login-box">
+            <!-- Header -->
+            <div class="login-header">
+                <h1>Welcome Back</h1>
+                <p>Login to your SPEEDO account</p>
+            </div>
+
+            <!-- Form -->
+            <form id="loginForm" class="login-form">
+                <!-- Email/Username Field -->
+                <div class="form-group">
+                    <label for="email">Email or Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="text" 
+                            id="email" 
+                            name="email"
+                            placeholder="Enter your email or username"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="emailError"></span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword" title="Show/Hide password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="passwordError"></span>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="form-options">
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="forgot-password">Forgot password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-button">
+                    <span>Login</span>
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <!-- Messages -->
+                <div class="message-container">
+                    <div class="success-message" id="successMessage"></div>
+                    <div class="error-message-box" id="errorMessage"></div>
+                </div>
+            </form>
+
+            <!-- Divider -->
+            <div class="divider">
+                <span>New to SPEEDO?</span>
+            </div>
+
+            <!-- Sign Up Link -->
+            <div class="signup-section">
+                <p>Don't have an account? <a href="#" class="signup-link" id="signupLink">Create Account</a></p>
+            </div>
+        </div>
+
+        <!-- Registration Form (Initially Hidden) -->
+        <div class="register-box hidden" id="registerBox">
+            <!-- Header -->
+            <div class="login-header">
+                <h1>Create Account</h1>
+                <p>Join SPEEDO today</p>
+            </div>
+
+            <!-- Form -->
+            <form id="registerForm" class="login-form">
+                <!-- Username Field -->
+                <div class="form-group">
+                    <label for="regUsername">Username</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input 
+                            type="text" 
+                            id="regUsername" 
+                            name="username"
+                            placeholder="Choose a username"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="usernameError"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input 
+                            type="email" 
+                            id="regEmail" 
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="regEmailError"></span>
+                </div>
+
+                <!-- Full Name Field -->
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-id-card"></i>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="fullNameError"></span>
+                </div>
+
+                <!-- Age Field -->
+                <div class="form-group">
+                    <label for="regAge">Age</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-birthday-cake"></i>
+                        <input 
+                            type="number" 
+                            id="regAge" 
+                            name="age"
+                            min="1"
+                            max="120"
+                            placeholder="Enter your age"
+                            required
+                        >
+                    </div>
+                    <span class="error-message" id="ageError"></span>
+                </div>
+
+                <!-- Password Field -->
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="regPassword" 
+                            name="password"
+                            placeholder="Create a strong password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="toggleRegPassword" title="Show/Hide password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="regPasswordError"></span>
+                </div>
+
+                <!-- Confirm Password Field -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input 
+                            type="password" 
+                            id="confirmPassword" 
+                            name="confirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+                        <button type="button" class="toggle-password" id="toggleConfirmPassword" title="Show/Hide password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+
+                <!-- Register Button -->
+                <button type="submit" class="login-button">
+                    <span>Create Account</span>
+                    <i class="fas fa-check"></i>
+                </button>
+
+                <!-- Messages -->
+                <div class="message-container">
+                    <div class="success-message" id="regSuccessMessage"></div>
+                    <div class="error-message-box" id="regErrorMessage"></div>
+                </div>
+            </form>
+
+            <!-- Back to Login Link -->
+            <div class="signup-section">
+                <p>Already have an account? <a href="#" class="signup-link" id="loginLink">Login Here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
